@@ -1,0 +1,17 @@
+[
+  {
+    "task": "Write a Python function named `list_untagged_ec2_instances` that takes a boto3 EC2 client and a tag key string, and returns a list of instance IDs for all EC2 instances that do not have the specified tag key. Handle pagination with a paginator.",
+    "format": "python",
+    "solution_criteria": "Defines a function named list_untagged_ec2_instances accepting a client and tag key. Uses the describe_instances paginator to handle pagination. Iterates through Reservations and Instances. Checks each instance's Tags list (treating a missing 'Tags' key as no tags) for the given key. Returns a list of InstanceId strings for instances lacking the tag key."
+  },
+  {
+    "task": "Create an IAM policy document in JSON that grants read-only access (GetObject and ListBucket) to an S3 bucket named 'analytics-reports-prod', restricted to objects under the 'monthly/' prefix. The policy should allow listing only for that prefix.",
+    "format": "json",
+    "solution_criteria": "Valid JSON with Version '2012-10-17' and a Statement array. One statement allows s3:GetObject on resource arn:aws:s3:::analytics-reports-prod/monthly/*. Another statement allows s3:ListBucket on resource arn:aws:s3:::analytics-reports-prod with a Condition using StringLike on s3:prefix with value 'monthly/*' (or equivalent). Effect is 'Allow'. No extra permissions such as PutObject or DeleteObject, and no wildcard actions."
+  },
+  {
+    "task": "Write a regular expression that matches a valid AWS S3 bucket ARN in the format 'arn:aws:s3:::bucket-name', where the bucket name is 3-63 characters long, contains only lowercase letters, numbers, and hyphens, and starts and ends with a letter or number. The regex should not match ARNs with object paths.",
+    "format": "regex",
+    "solution_criteria": "Regex is anchored with ^ and $. Matches the literal prefix 'arn:aws:s3:::'. The bucket name portion starts and ends with [a-z0-9], allows hyphens in the middle, and enforces a total length of 3-63 characters (e.g., [a-z0-9][a-z0-9-]{1,61}[a-z0-9]). Matches 'arn:aws:s3:::my-bucket-01'. Does not match names with uppercase letters, underscores, names shorter than 3 or longer than 63 characters, names starting or ending with a hyphen, or ARNs with a trailing '/key' path."
+  }
+]
