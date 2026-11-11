@@ -46,7 +46,7 @@ class ChatSession:
         try:
             awnser = self.client.messages.create(**param)
         except anthropic.AuthenticationError:
-            print ("Khoa khong hop le")
+            print("Invalid API key")
             return None
         else:
             for item in awnser.content:
@@ -71,13 +71,13 @@ class ChatSession:
         stream = self.client.messages.create(**param)
         final_text = ""
         for event in stream:
-            if(event.type == "message_start"):
-                print("\n-------------AI bat dau tra loi-------------\n")
-            if(event.type == "content_block_delta" and event.delta.type == "text_delta"):
+            if event.type == "message_start":
+                print("\n-------------AI is answering-------------\n")
+            if event.type == "content_block_delta" and event.delta.type == "text_delta":
                 print(event.delta.text, end="")
                 final_text += event.delta.text
-            if(event.type == "message_stop"):
-                print("\n\n-----------------AI da tra loi xong-----------------\n")
+            if event.type == "message_stop":
+                print("\n\n-----------------AI finished answering-----------------\n")
         return final_text
 
     
