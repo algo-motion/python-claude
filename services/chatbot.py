@@ -40,6 +40,8 @@ class ChatSession:
         self.system = text
         if self.system:
             self.param["system"] = self.system
+        else:
+            self.param.pop("system", None)
 
     def chat(self):
         try:
@@ -53,13 +55,7 @@ class ChatSession:
                     return item.text
 
     def stream(self):
-        # with self.client.messages.stream(**param) as stream:
-        #     for text in stream.text_stream:
-        #         print (text, end="")
-
-        self.param["stream"] = True
-        
-        stream = self.client.messages.create(**self.param)
+        stream = self.client.messages.create(stream=True, **self.param)
         final_text = ""
         for event in stream:
             if event.type == "message_start":
