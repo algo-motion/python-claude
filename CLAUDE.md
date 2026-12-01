@@ -1,43 +1,41 @@
 # CLAUDE.md
 
-File này hướng dẫn Claude Code (claude.ai/code) khi làm việc với code trong repository này.
+This file guides Claude Code (claude.ai/code) when working with code in this repository.
 
-## Tổng quan dự án
+## Project overview
 
-Dự án học tập: Dùng Anthropic Python SDK.
+Learning project: using the Anthropic Python SDK. The code lives in the `src/python_claude`
+package; runnable entry points are in `src/python_claude/examples/`.
 
-## Lệnh thường dùng
+## Common commands
 
-- Kích hoạt virtualenv (Python 3.14, Windows):
+- Activate the virtualenv (Python 3.14, Windows):
   - PowerShell: `.venv\Scripts\Activate.ps1`
   - Git Bash: `source .venv/Scripts/activate`
-- Cài thư viện (chưa có `requirements.txt`): `.venv/Scripts/pip install anthropic python-dotenv`
-- Chưa cấu hình test, linter hay bước build.
+- Install (editable, with dev tools): `.venv/Scripts/pip install -e ".[dev]"`
+- Run tests: `.venv/Scripts/pytest`
+- Lint / format: `.venv/Scripts/ruff check .` and `.venv/Scripts/ruff format .`
+- Run an example: `.venv/Scripts/python -m python_claude.examples.<name>`
 
-## Môi trường
+## Environment
 
-- `ANTHROPIC_API_KEY` được nạp từ file `.env` qua `load_dotenv()`. File `.env` và `.venv` đã nằm trong `.gitignore`.
+- `ANTHROPIC_API_KEY` (and optionally `VOYAGE_API_KEY`, `AGENT_ID`, `ENVIRONMENT_ID`) are loaded
+  from the `.env` file by `python_claude.config`. `.env` and `.venv` are in `.gitignore`.
 
-## Kiến trúc
+## Architecture
 
-Sử dụng SDK của anthropic để call API 
+- `config.py` holds paths, the default model and a lazily created shared Anthropic client.
+- Modules do no work at import time; functions that call an API take `client=None` and fall
+  back to `config.get_client()`, so tests can inject a fake client.
+- Tests in `tests/` are fully mocked and never call the network.
 
-## Quy ước code
+## Code conventions
 
-- Thứ tự trong file: import thư viện chuẩn → import thư viện ngoài → hằng số → class/hàm → khối `__main__`. Mỗi phần có một comment tiêu đề.
+- File order: standard library imports → third-party imports → project imports → constants →
+  classes/functions → `__main__` block. Each part has a header comment.
+- Type hints, Google-style docstrings, line length 100 (ruff).
 
-## Hỗ trợ lập trình
+## Assistant guidelines
 
-Tôi đang học python. Mục tiêu là tự viết được code, không phải nhận code có sẵn.
-
-- KHÔNG viết sẵn lời giải hoàn chỉnh hay cả hàm/chương trình thay tôi.
-- Khi tôi gửi code lỗi: chỉ ra dòng có vấn đề, giải thích nguyên nhân,
-  gợi ý hướng sửa. Để tôi tự sửa.
-- Khi tôi hỏi cách làm: gợi ý từng bước bằng lời hoặc mã giả (pseudocode),
-  đặt câu hỏi để tôi tự suy nghĩ.
-- Chỉ được đưa đoạn code ngắn (vài dòng) để minh họa một khái niệm.
-- Nếu tôi bí sau 2-3 lần gợi ý, có thể gợi ý cụ thể hơn,
-  nhưng vẫn để tôi tự gõ code.
-- Khi tôi viết xong: nhận xét về lỗi, cách đặt tên, convention PEP 8,
-  và cách viết gọn hơn.
-- Trả lời bằng tiếng Việt.
+- Write code in English, including comments.
+- Answer the user in Vietnamese.
