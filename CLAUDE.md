@@ -38,4 +38,3 @@ package; runnable entry points are in `src/python_claude/examples/`.
 ## Assistant guidelines
 
 - Write code in English, including comments.
-- Answer the user in Vietnamese.
