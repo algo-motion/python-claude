@@ -5,7 +5,7 @@
 ```
 pyproject.toml
 README.md / CLAUDE.md
-data/            dataset.json, hanoi_real_estate.md, user_profile.md, midle.txt
+data/            dataset.json, hanoi_real_estate.md, user_profile.md
 notebooks/       extraction.ipynb (from test.ipynb), chunking.ipynb (from implement/test.ipynb)
 src/python_claude/
   __init__.py
@@ -24,9 +24,8 @@ src/python_claude/
   batch.py
   thinking.py
   managed_agent.py
-  experiments/lost_in_the_middle.py
   examples/        chatbot.py, tool_chat.py, prompt_eval.py, rag.py, text_editor_agent.py,
-                   web_search.py, batch.py, thinking.py, managed_agent.py, lost_in_the_middle.py
+                   web_search.py, batch.py, thinking.py, managed_agent.py
 tests/
   conftest.py + one test file per module
 ```
@@ -51,7 +50,7 @@ Run examples with `python -m python_claude.examples.<name>`.
 | `services/batch_api.py` | `batch.py` + `examples/batch.py` |
 | `services/thinking.py` | `thinking.py` + `examples/thinking.py` |
 | `services/chat_agent.py` | `managed_agent.py` + `examples/managed_agent.py` |
-| `services/lostinmidle_test.py` | `experiments/lost_in_the_middle.py` (old name matches pytest's `*_test.py`) |
+| `services/lostinmidle_test.py` | removed (experiment no longer kept) |
 | `implement/chatbot_impl.py` | `examples/chatbot.py` + `examples/tool_chat.py` |
 | `implement/prompt_eval_impl.py` | `examples/prompt_eval.py` |
 
@@ -73,7 +72,6 @@ Run examples with `python -m python_claude.examples.<name>`.
 - `doc_chunk.py`, `text_editor.py`, `batch_api.py`, `thinking.py`,
   `websearch.py` create clients at import time.
 - `chat_agent.py`: hardcoded agent/environment IDs; `main()` is commented out.
-- `lostinmidle_test.py`: file opened without closing.
 - Typos: `anwser`, `promt02`, `run_conversion`.
 - Unused imports (`json`, `services.tools` in `chatbot.py`; duplicates in
   `chatbot_impl.py`; `json`, `tools` in `thinking.py`).
@@ -117,7 +115,6 @@ Run examples with `python -m python_claude.examples.<name>`.
 - **`thinking.py`**: `chat_with_thinking(messages, effort="medium", client=None)`.
 - **`managed_agent.py`**: IDs from `AGENT_ID` / `ENVIRONMENT_ID` env vars;
   `run_chat(client=None)`.
-- **`experiments/lost_in_the_middle.py`**: `run_trials(prompt, expected, trials=3, client=None)`.
 
 ## Test files and key cases
 

@@ -9,8 +9,8 @@ A learning project for exploring the [Anthropic Python SDK](https://github.com/a
 - **Prompt evaluation**: generates a test dataset with Claude, runs a prompt on each test case,
   then grades the output by model and by code (Python / JSON / regex syntax validation).
 - **RAG**: section chunking, Voyage AI embeddings and an in-memory vector index.
-- **Structured extraction** with Pydantic models, **Message Batches**, **adaptive thinking**,
-  **Managed Agents** and a **lost-in-the-middle** experiment.
+- **Structured extraction** with Pydantic models, **Message Batches**, **adaptive thinking**
+  and **Managed Agents**.
 
 ## Project structure
 
@@ -29,7 +29,6 @@ A learning project for exploring the [Anthropic Python SDK](https://github.com/a
 │   ├── batch.py                   # Message Batches API
 │   ├── thinking.py                # Adaptive thinking
 │   ├── managed_agent.py           # Claude Managed Agents chat
-│   ├── experiments/               # lost_in_the_middle
 │   └── examples/                  # Runnable entry points
 ├── tests/                         # pytest suite (fully mocked, no API calls)
 └── pyproject.toml
@@ -74,7 +73,6 @@ python -m python_claude.examples.web_search
 python -m python_claude.examples.batch
 python -m python_claude.examples.thinking
 python -m python_claude.examples.managed_agent
-python -m python_claude.examples.lost_in_the_middle
 ```
 
 ## Development

@@ -15,7 +15,7 @@ per-module API notes, test list) live in
 - Translate code, comments, docstrings, print messages, prompts, README and
   CLAUDE.md to English. CLAUDE.md keeps the rule "answer the user in
   Vietnamese", written in English.
-- Keep data files unchanged (e.g. `hanoi_real_estate.md`, `midle.txt`); only
+- Keep data files unchanged (e.g. `hanoi_real_estate.md`); only
   move them to `data/`.
 - Never commit unless the user asks.
 
