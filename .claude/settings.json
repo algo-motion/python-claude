@@ -6,7 +6,7 @@
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "/hook_scripts/show_tool.py"
+                        "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hook_scripts/show_tool.py\""
                     }
                 ]
             }
