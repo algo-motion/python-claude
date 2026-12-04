@@ -7,10 +7,6 @@
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/show_tool.py\""
-                    },
-                    {
-                        "type": "command",
                         "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard_bash.py\""
                     }
                 ]
