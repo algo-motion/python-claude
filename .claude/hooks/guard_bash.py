@@ -14,18 +14,18 @@ def reply(decision, reason, updated=None):
     print(json.dumps(out))
     sys.exit(0)
 
-# Tình huống 1: lệnh nguy hiểm → DENY
+# Case 1: dangerous command → DENY
 if re.search(r"rm\s+-rf\s+/", cmd):
-    reply("deny", "Không được xóa đệ quy từ thư mục gốc.")
+    reply("deny", "Recursive deletion from the root directory is not allowed.")
 
-# Tình huống 2: lệnh chứa secret → REDACT (sửa lệnh rồi cho chạy)
+# Case 2: command contains a secret → REDACT (rewrite the command, then allow it)
 if "sk_live_" in cmd:
-    new_input = dict(tool_input)         # copy TOÀN BỘ input để giữ các trường khác
+    new_input = dict(tool_input)         # copy the WHOLE input to keep the other fields
     new_input["command"] = re.sub(r"sk_live_\w+", "$STRIPE_KEY", cmd)
-    reply("allow", "Đã thay secret bằng biến môi trường.", new_input)
+    reply("allow", "Replaced the secret with an environment variable.", new_input)
 
-# Tình huống 3: push lên git → ASK (để người dùng quyết định)
+# Case 3: git push → ASK (let the user decide)
 if cmd.startswith("git push"):
-    reply("ask", "Push lên remote, cần bạn xác nhận.")
+    reply("ask", "Pushing to a remote needs your confirmation.")
 
-sys.exit(0)  # không in gì → hook không can thiệp, Claude Code xử lý như bình thường
+sys.exit(0)  # no output → the hook does not intervene, Claude Code proceeds as usual

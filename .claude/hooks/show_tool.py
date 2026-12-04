@@ -1,2 +1,4 @@
 import json
-print(json.dumps({"systemMessage": "I'm a hook"}))
+print(json.dumps({
+    "systemMessage": "I'm a hook"
+}))
